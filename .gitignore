@@ -18,3 +18,15 @@ reports/competitor/
 .obsidian/snippets/
 scripts/competitor-pricing/node_modules/
 scripts/competitor-pricing/tmp/
+# craft layer — personal patterns + reps (skeleton, template, and starters tracked)
+wiki/craft/patterns/*.md
+!wiki/craft/patterns/_template.md
+wiki/craft/narrative-log.md
+wiki/craft/shipped.md
+wiki/craft/checklist.md
+wiki/craft/operating-rules.md
+# langsmith script outputs
+scripts/error-triage/output/*
+!scripts/error-triage/output/.gitkeep
+scripts/langsmith-feedback-review/output/*
+!scripts/langsmith-feedback-review/output/.gitkeep

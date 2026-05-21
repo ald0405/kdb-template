@@ -27,6 +27,11 @@ Invoke these at the start of a session to get focused, context-loaded behaviour:
 | `/wiki-ingest {url}` | Ingest a Notion page or pasted notes into the wiki |
 | `/decision {title}` | Capture a decision into `wiki/decisions/` |
 | `/wiki-lint` | Monthly wiki health check — orphans, stale pages, missing wikilinks |
+| `/error-triage [days]` | Pull errored LangSmith runs, categorise, draft Jira bugs with per-ticket approval |
+| `/langsmith-feedback-review [days]` | Pull human-reviewed traces, classify against your framework, draft behaviour-improvement tickets |
+| `/sweep-meetings` | Sweep recent Notion meetings for actions you own, propose Todos |
+| `/sweep-slack` | Sweep your last-24h Slack commitments, propose Todos |
+| `/super-clip` | In-session cognitive engagement audit (active vs passive prompts) |
 
 ## MCP tools available
 - **Notion** — read and write PRDs, meeting notes, roadmaps, templates
@@ -43,6 +48,7 @@ Trigger: "Notes from [meeting name]" or paste transcript/bullets
 2. Structure: context, decisions made, actions (owner + due date)
 3. Save to Notion under the meetings_db URL in kdb.config.md
 4. Extract action items and offer to create Jira tickets for any with named owners
+5. For any action you own, offer to add to the Work Hub Todos DB (Source=Meeting, Status=Todo)
 
 ## Core rules
 - Read kdb.config.md first, always
