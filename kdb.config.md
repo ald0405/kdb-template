@@ -111,3 +111,26 @@ monitored_notion_pages_for_people:
 ## Jira
 default_project_key: YOUR_PROJECT_KEY
 jira_board: YOUR_JIRA_BOARD_URL
+
+# Used by /error-triage and /langsmith-feedback-review.
+jira_project: YOUR_JIRA_PROJECT_KEY
+jira_epic_key: YOUR_ERROR_TRIAGE_EPIC_KEY
+jira_feedback_epic_key: YOUR_FEEDBACK_REVIEW_EPIC_KEY
+jira_default_assignee: YOUR_DEFAULT_ASSIGNEE_NAME
+
+## You
+# Used by /sweep-slack, /sweep-meetings, and meeting-notes Todos rule.
+your_name: YOUR_NAME
+your_initials: YOUR_INITIALS
+your_slack_user_id: YOUR_SLACK_USER_ID
+
+# Comma-separated. /sweep-slack escalates urgency when commitment is made to anyone here.
+leadership_names: NAME_1, NAME_2, NAME_3
+
+## LangSmith
+# Used by /error-triage and /langsmith-feedback-review.
+langsmith_project: YOUR_LANGSMITH_PROJECT_NAME
+langsmith_api_url: https://eu.api.smith.langchain.com
+evaluation_framework_path: scripts/langsmith-feedback-review/framework.md
+todos_data_source: YOUR_NOTION_TODOS_DATA_SOURCE_URL
+work_hub: YOUR_NOTION_WORK_HUB_URL

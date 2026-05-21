@@ -2,10 +2,12 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
 [![Built with Claude Code](https://img.shields.io/badge/Built%20with-Claude%20Code-5C4EE5?style=flat-square&logo=anthropic&logoColor=white)](https://claude.ai/code)
-[![MCP](https://img.shields.io/badge/MCP-6%20servers-blue?style=flat-square)](https://modelcontextprotocol.io)
+[![MCP](https://img.shields.io/badge/MCP-7%20servers-blue?style=flat-square)](https://modelcontextprotocol.io)
 [![Inspired by LLM Wiki](https://img.shields.io/badge/Inspired%20by-Karpathy%20LLM%20Wiki-f5c518?style=flat-square&logoColor=black)](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
 
-> Named after Kevin De Bruyne, the assist king. Sets up your PMs to score.
+> Named after Kevin De Bruyne, the assist king. Sets up your PMs to score. KDB doesn't take the shot. It threads the pass.
+
+> **Context compounding for PMs.** Fork it, fill in your stack, and your AI assistant learns your metrics, decisions, and stakeholders — getting smarter every week.
 
 Most PMs use AI the same way: one-shot prompts, every session starting cold. The model knows nothing about your team, your decisions, or the context behind them. The synthesis burden stays with you.
 
@@ -26,7 +28,7 @@ A Claude Code template for product managers. Fork it, point it at your stack, an
 ## What you get
 
 - **A wiki that compounds**: LLM-maintained synthesis in `wiki/`. Decisions, metrics, stakeholder patterns accumulated so context is not rebuilt every prompt
-- **14 slash commands**: Pre-built PM workflows for briefs, stakeholder prep, reflection, competitor pricing. Each loads only the context it needs
+- **19 slash commands**: Pre-built PM workflows for briefs, stakeholder prep, reflection, competitor pricing, error triage, feedback review, and daily Todos sweeps. Each loads only the context it needs
 - **7 integrations via MCP**: Notion, Slack, Jira, Amplitude, Figma, LangChain docs, Looker. The AI can act, not just advise
 - **One config file**: All your URLs, channels, and dashboards in `kdb.config.md`. Change behaviour by editing Markdown, no code required
 - **Approval-gated writes**: Draft first, explicit yes before any post to Slack, Jira, or Notion
@@ -64,6 +66,8 @@ flowchart LR
 
 ## Slash commands
 
+Each command is a set piece — pre-rehearsed, run on demand. You read the game; KDB makes the run.
+
 | Command | What it does |
 |---------|--------------|
 | `/data` | Pull metrics, query Looker or Amplitude, write data-driven briefs |
@@ -80,6 +84,11 @@ flowchart LR
 | `/wiki-lint` | Monthly health check: orphans, stale pages, missing wikilinks |
 | `/competitor-pricing` | Multi-category competitor pricing audit (guided setup on first run) |
 | `/competitor-pricing-deep-dive` | Category deep-dive by variant/tier, your product as baseline (guided setup on first run) |
+| `/error-triage [days]` | Pull errored LangSmith runs, categorise, draft Jira bugs with per-ticket approval |
+| `/langsmith-feedback-review [days]` | Pull human-reviewed traces, classify against your framework, draft behaviour-improvement tickets |
+| `/sweep-meetings` | Sweep recent Notion meetings for actions you own, propose Todos |
+| `/sweep-slack` | Sweep your last-24h Slack commitments, propose Todos |
+| `/super-clip` | In-session cognitive engagement audit (active vs passive prompts) |
 
 ---
 
@@ -136,8 +145,9 @@ The bottleneck moves from finding information to interpreting it.
 .claude/commands/   slash command workflows
 knowledge/          team reference (PRDs, glossary, OKRs, team, people)
 wiki/               LLM-maintained synthesis (metrics, decisions, briefs)
+wiki/craft/         personal pattern library — observed failure/success modes
 competitors/        competitor pricing and positioning profiles
-scripts/            Playwright scrapers for competitor pricing
+scripts/            Playwright scrapers, LangSmith pulls, classification
 looker-toolbox/     local Looker MCP binary (gitignored)
 reports/            generated competitor reports (gitignored)
 kdb.config.md       single source of truth for URLs, channels, dashboards
@@ -151,7 +161,7 @@ CLAUDE.md           agent persona, rules, MCP tool list
 
 The `wiki/` layer implements Andrej Karpathy's [LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (April 2026): instead of re-querying raw sources at every turn, an LLM incrementally builds a persistent, interlinked Markdown wiki, synthesising and cross-referencing as it goes.
 
-KDB wires that into a PM's daily workflow: `wiki/surface.yaml` defines what to track, `/wiki-brief`, `/wiki-ingest`, and `/wiki-lint` run the ingest/query/lint cycle, and Obsidian provides the graph view.
+KDB wires that into a PM's daily workflow: `wiki/surface.yaml` defines what to track, `/wiki-brief`, `/wiki-ingest`, and `/wiki-lint` run the ingest/query/lint cycle, and Obsidian provides the graph view. Same pattern applied to product work — synthesis accumulates, decisions link to metrics, and the briefs write themselves.
 
 ![The wiki: where context accumulates into a graph.](assets/slide-wiki.png)
 
@@ -159,13 +169,21 @@ KDB wires that into a PM's daily workflow: `wiki/surface.yaml` defines what to t
 
 ## Design choices
 
+Borrowed from Rumelt's strategy kernel — diagnosis, guiding policy, coherent action — and made concrete.
+
+**Diagnosis.** PMs rebuild context cold at every prompt. Synthesis burden never compounds, decision rationale lives in someone's head, and the team loses memory at every handover.
+
+**Guiding policy.** Treat knowledge work as accumulating Markdown artefacts the agent maintains for you. Gate every external write. Let config — not code — drive behaviour.
+
+**Coherent action** — the choices below:
+
 **Markdown as state.** Every config, knowledge file, and wiki entry is plain Markdown. No database to migrate, no JSON schema to version.
 
-**Approval gating, not autonomy.** Anything that writes to Slack, Jira, or Notion is drafted first. The PM says yes. Predictable, auditable.
+**Approval-gated change pipeline.** Anything that writes to Slack, Jira, or Notion is drafted first. The PM says yes. Draft → review → publish is a change-management pattern, not just a safety rail — every external write is auditable, reversible, and slow-by-design at the human gate.
 
 **Wiki as automated context engineering.** Without the wiki, every prompt starts cold. With it, context accumulates: decisions link to metrics, metrics link to briefs, briefs link to stakeholder moves. `/wiki-lint` runs monthly to catch orphans and stale entries. Notion owns living documents; the wiki owns synthesis, with every derived page linking back to its Notion source.
 
-**Config-driven, not code-driven.** Change which channel a brief posts to, switch Jira projects, or add a dashboard by editing one Markdown file.
+**Config-driven, not code-driven.** Change which channel a brief posts to, switch Jira projects, or add a dashboard by editing one Markdown file. Change formation by editing the config card, not the code.
 
 **Live docs over training knowledge.** LangChain MCP answers AI/RAG questions against current documentation, not a frozen training set.
 
