@@ -22,9 +22,26 @@ Each entry needs: `name`, `slug`, `url`, and optional category-specific `categor
 
 ## Running
 
-Use the slash commands inside KDB:
+Direct CLI (after `npm install` + `playwright install chromium`):
+
+```bash
+node capture.mjs                     # multi-category capture across competitors.json
+node capture-onboarding.mjs <url>    # walk a single onboarding/assessment flow safely
+```
+
+`capture-onboarding.mjs` stops automatically when account-creation, email, password, or payment fields appear — it never submits real personal data.
+
+Or use the slash commands inside KDB:
 - `/competitor-pricing` — full multi-category run
 - `/competitor-pricing-deep-dive` — deep-dive on your primary category, your product as baseline
+
+## Example data
+
+`competitors.example.json` ships with a real UK direct-to-consumer healthcare list. Copy it over `competitors.json` to try the scripts end-to-end:
+
+```bash
+cp competitors.example.json competitors.json
+```
 
 ## Output
 

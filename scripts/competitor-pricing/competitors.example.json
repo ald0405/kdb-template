@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Voy",
+    "slug": "voy",
+    "url": "https://www.joinvoy.com",
+    "categories": {
+      "weight-loss": "https://www.joinvoy.com/weight-loss",
+      "erectile-dysfunction": null,
+      "hair-loss": "https://www.joinvoy.com/hair-loss",
+      "testosterone": "https://www.joinvoy.com/trt"
+    }
+  },
+  {
+    "name": "Juniper",
+    "slug": "juniper",
+    "url": "https://www.myjuniper.co.uk",
+    "categories": {
+      "weight-loss": "https://www.myjuniper.co.uk/med-selection",
+      "erectile-dysfunction": null,
+      "hair-loss": null,
+      "testosterone": null
+    }
+  },
+  {
+    "name": "MedExpress",
+    "slug": "medexpress",
+    "url": "https://www.medexpress.co.uk",
+    "categories": {
+      "weight-loss": "https://www.medexpress.co.uk/clinics/weight-loss",
+      "erectile-dysfunction": "https://www.medexpress.co.uk/clinics/erectile-dysfunction",
+      "hair-loss": "https://www.medexpress.co.uk/clinics/hair-loss",
+      "testosterone": null
+    }
+  },
+  {
+    "name": "Second Nature",
+    "slug": "second-nature",
+    "url": "https://www.secondnature.io",
+    "categories": {
+      "weight-loss": "https://www.secondnature.io/weight-loss-medication",
+      "erectile-dysfunction": null,
+      "hair-loss": null,
+      "testosterone": null
+    }
+  },
+  {
+    "name": "Boots Health",
+    "slug": "boots-health",
+    "url": "https://www.boots.com/health-pharmacy",
+    "categories": {
+      "weight-loss": "https://onlinedoctor.boots.com/weight-loss-treatment",
+      "erectile-dysfunction": "https://onlinedoctor.boots.com/erectile-dysfunction",
+      "hair-loss": "https://onlinedoctor.boots.com/mens-health/hair-loss",
+      "testosterone": null
+    }
+  }
+]
