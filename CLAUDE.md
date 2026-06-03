@@ -23,6 +23,7 @@ Invoke these at the start of a session to get focused, context-loaded behaviour:
 | `/stakeholder-scan` | Pull latest Slack + Notion activity, update stakeholder profiles |
 | `/prep` | Pre-meeting prep brief for a specific person |
 | `/wiki-brief` | Weekly wiki loop — pull metrics, annotate, file brief, update index + log |
+| `/recall {topic}` | Query the wiki — answer a question from accumulated synthesis, with citations (read-only) |
 | `/reflect` | Weekly reflection — structured questions, files to `wiki/reflections/` |
 | `/wiki-ingest {url}` | Ingest a Notion page or pasted notes into the wiki |
 | `/decision {title}` | Capture a decision into `wiki/decisions/` |

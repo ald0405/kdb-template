@@ -28,7 +28,7 @@ A Claude Code template for product managers. Fork it, point it at your stack, an
 ## What you get
 
 - **A wiki that compounds**: LLM-maintained synthesis in `wiki/`. Decisions, metrics, stakeholder patterns accumulated so context is not rebuilt every prompt
-- **19 slash commands**: Pre-built PM workflows for briefs, stakeholder prep, reflection, competitor pricing, error triage, feedback review, and daily Todos sweeps. Each loads only the context it needs
+- **20 slash commands**: Pre-built PM workflows for briefs, stakeholder prep, reflection, competitor pricing, error triage, feedback review, daily Todos sweeps, and wiki recall. Each loads only the context it needs
 - **7 integrations via MCP**: Notion, Slack, Jira, Amplitude, Figma, LangChain docs, Looker. The AI can act, not just advise
 - **One config file**: All your URLs, channels, and dashboards in `kdb.config.md`. Change behaviour by editing Markdown, no code required
 - **Approval-gated writes**: Draft first, explicit yes before any post to Slack, Jira, or Notion
@@ -76,6 +76,7 @@ Each command is a set piece — pre-rehearsed, run on demand. You read the game;
 | `/morning` | Daily pulse check |
 | `/weekly-pulse` | Stakeholder scan + wiki brief in one pass |
 | `/wiki-brief` | Pull metrics, annotate, file brief, update index + log |
+| `/recall {topic}` | Query the wiki — answer from accumulated synthesis, with citations |
 | `/stakeholder-scan` | Pull latest Slack + Notion activity, update stakeholder profiles |
 | `/prep` | Pre-meeting brief for a specific person |
 | `/reflect` | Weekly reflection, files to `wiki/reflections/` |
